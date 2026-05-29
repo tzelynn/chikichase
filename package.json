@@ -1,0 +1,16 @@
+{
+  "name": "corny-chicken",
+  "version": "1.0.0",
+  "description": "Corny Chicken — a web platformer (PWA).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0",
+    "jsdom": "^25.0.0"
+  }
+}
