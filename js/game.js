@@ -147,6 +147,7 @@ export class Game {
       { left: this.input.left, right: this.input.right, jump: this.input.jump },
       this.world.blocks
     );
+    if (res.jumped) this.audio.jump();
     if (res.died) this.audio.die();
     if (res.reachedFood) {
       this.audio.collect();
@@ -214,7 +215,9 @@ export class Game {
 
   _renderWorld() {
     const ctx = this.ctx;
-    UI.drawBackground(ctx, this.img(this.world.level.background));
+    // Subtle parallax drift on the background (oversized so no edges show).
+    const drift = Math.sin(this.parallax * 0.05) * 6;
+    UI.drawImage(ctx, this.img(this.world.level.background), -10 + drift, -10, 620, 620);
     for (const b of this.world.blocks) {
       UI.drawImage(ctx, this.img(b.asset), b.x, b.y, b.w, b.h);
     }

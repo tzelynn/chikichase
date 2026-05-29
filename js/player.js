@@ -24,12 +24,14 @@ export class Player {
   update(input, blocks) {
     let dx = 0;
     let dy = 0;
+    let jumped = false;
 
     // Jump (only when grounded), matching the original.
     if (input.jump && !this.floating) {
       this.vv = 0;
       this.jumping = PHYS.JUMP_FRAMES;
       this.floating = true;
+      jumped = true;
     }
 
     // Horizontal intent + bounds clamp (left wins if both held, as original).
@@ -72,9 +74,9 @@ export class Player {
 
     if (r.hitHazard) {
       this.reset();
-      return { reachedFood: false, died: true };
+      return { reachedFood: false, died: true, jumped };
     }
-    return { reachedFood: r.hitFood, died: false };
+    return { reachedFood: r.hitFood, died: false, jumped };
   }
 
   // Current sprite asset key for rendering.
