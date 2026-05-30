@@ -33,13 +33,16 @@ export function parseLevel(level) {
       }
       const tile = TILES[token];
       if (!tile) throw new Error(`Unknown level token: ${JSON.stringify(token)}`);
+      // Solid platforms fill a full block (BS) so neighbours tile seamlessly with
+      // no gaps; food/hazard keep their original 40px sprite footprint.
+      const size = tile.kind === "solid" ? BS : 40;
       blocks.push({
         kind: tile.kind,
         asset: tile.asset,
         x: col * BS - 25,
         y: LOGICAL_H - 75 - rowFromBottom * BS,
-        w: 40,
-        h: 40,
+        w: size,
+        h: size,
       });
     }
     rowFromBottom -= 1;

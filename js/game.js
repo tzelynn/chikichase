@@ -219,7 +219,10 @@ export class Game {
     const drift = Math.sin(this.parallax * 0.05) * 6;
     UI.drawImage(ctx, this.img(this.world.level.background), -10 + drift, -10, 620, 620);
     for (const b of this.world.blocks) {
-      UI.drawImage(ctx, this.img(b.asset), b.x, b.y, b.w, b.h);
+      // Solid tiles get a 1px draw bleed so adjacent platforms never show a
+      // hairline seam after fractional canvas scaling. Collision keeps b.w/b.h.
+      const bleed = b.kind === "solid" ? 1 : 0;
+      UI.drawImage(ctx, this.img(b.asset), b.x, b.y, b.w + bleed, b.h + bleed);
     }
     UI.drawImage(ctx, this.img(this.player.spriteKey()), this.player.x, this.player.y, this.player.w, this.player.h);
   }
