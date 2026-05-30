@@ -11,7 +11,7 @@ describe("parseLevel", () => {
     expect(blocks).toHaveLength(1);
     expect(blocks[0]).toMatchObject({
       kind: "solid", asset: "groundl",
-      x: 1 * BS - 25, y: LOGICAL_H - 75 - 0 * BS, w: 40, h: 40,
+      x: 1 * BS - 25, y: LOGICAL_H - 75 - 0 * BS, w: BS, h: BS,
     });
   });
 
@@ -19,6 +19,8 @@ describe("parseLevel", () => {
     const level = { grid: [["corn", "cactus"]] };
     const { blocks } = parseLevel(level);
     expect(blocks.map((b) => b.kind)).toEqual(["food", "hazard"]);
+    // Non-solid tiles keep their original 40px sprite footprint (not block-sized).
+    expect(blocks.every((b) => b.w === 40 && b.h === 40)).toBe(true);
   });
 
   it("computes y from the bottom up across rows", () => {
