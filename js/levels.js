@@ -1,4 +1,4 @@
-// Levels translated from pygame_corn_chase.py (top row first).
+// Levels translated from pygame_chiki_chase.py (top row first).
 // Tokens map via TILES in config.js. 0 = empty. Clouds: "ch:dist:speed" (horizontal)
 // or "cv:dist:speed" (vertical).
 export const LEVELS = [

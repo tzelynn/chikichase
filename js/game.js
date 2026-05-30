@@ -184,8 +184,8 @@ export class Game {
   _renderTitle() {
     const ctx = this.ctx;
     UI.drawBackground(ctx, this.img("yellowbg"));
-    UI.text(ctx, "corny", 110, 180, 100, COLORS.grey);
-    UI.text(ctx, "chicken", 75, 270, 100, COLORS.grey);
+    UI.text(ctx, "chiki", 110, 180, 100, COLORS.grey);
+    UI.text(ctx, "chase", 75, 270, 100, COLORS.grey);
     UI.drawImage(ctx, this.img("bigchicken"), 300, 100);
     const label = "press 'enter' or tap";
     ctx.font = `50px "Winkle", sans-serif`;

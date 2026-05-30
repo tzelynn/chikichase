@@ -1,5 +1,5 @@
 // Bump CACHE when shipping changes to force clients to refresh cached assets.
-const CACHE = "corny-chicken-v1";
+const CACHE = "chiki-chase-v1";
 
 const SHELL = [
   "./",

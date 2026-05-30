@@ -1,6 +1,6 @@
-# Corny Chicken 🌽🐔
+# Chiki Chase 🌽🐔
 
-A browser platformer remake of the pygame game `pygame_corn_chase.py`. Guide the
+A browser platformer remake of the pygame game `pygame_chiki_chase.py`. Guide the
 chicken across moving clouds, dodge cacti, and grab the food at the top of each
 level. Plays on desktop (keyboard) and phone (touch), works offline, and installs
 as an app.

@@ -1,7 +1,7 @@
 {
-  "name": "Corny Chicken",
-  "short_name": "Corny Chicken",
-  "description": "A corny chicken platformer.",
+  "name": "Chiki Chase",
+  "short_name": "Chiki Chase",
+  "description": "A Chiki Chase platformer.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

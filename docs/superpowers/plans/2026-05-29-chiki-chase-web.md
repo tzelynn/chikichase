@@ -1,8 +1,8 @@
-# Corny Chicken Web Platformer Implementation Plan
+# Chiki Chase Web Platformer Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Port the pygame game `pygame_corn_chase.py` to a build-free, installable (PWA) web platformer playable with keyboard on desktop and on-screen touch buttons on mobile.
+**Goal:** Port the pygame game `pygame_chiki_chase.py` to a build-free, installable (PWA) web platformer playable with keyboard on desktop and on-screen touch buttons on mobile.
 
 **Architecture:** Vanilla JS ES modules render to a single 600×600 logical Canvas that scales responsively. A fixed-timestep loop drives a small state machine (TITLE → LEVEL_SELECT → PLAYING → PAUSED → LEVEL_COMPLETE → GAME_COMPLETE). Pure logic (physics, collision, level parsing, storage) lives in DOM-free modules unit-tested with Vitest; rendering/input/audio modules wrap them. A service worker + web manifest make it offline-capable and installable.
 
@@ -44,7 +44,7 @@ Notes on existing assets (exact case matters on case-sensitive hosts):
 - Backgrounds use `.PNG` (uppercase): `assets/backgrounds/bluebg.PNG`, `greenbg.PNG`, `orangebg.PNG`, `redbg.PNG`, `yellowbg.PNG`.
 - Everything else is lowercase `.png`. Font: `assets/fonts/Winkle-Regular.ttf`.
 
-Ported constants (from `pygame_corn_chase.py`): logical screen 600×600, block size `bs=50`, FPS 60, player size 39×45, start at (25, 525). Move speed 3/step. Jump sets `jumping=4` and `vv=0`; while `jumping` decrement and `vv -= 4`; else `vv += 3` capped at 10. Horizontal clamp to x∈[25, 535]; vertical clamp to y∈[75, 525]. `floating` persists across frames (set true on jump, false on landing) — this is the original behaviour and must be preserved.
+Ported constants (from `pygame_chiki_chase.py`): logical screen 600×600, block size `bs=50`, FPS 60, player size 39×45, start at (25, 525). Move speed 3/step. Jump sets `jumping=4` and `vv=0`; while `jumping` decrement and `vv -= 4`; else `vv += 3` capped at 10. Horizontal clamp to x∈[25, 535]; vertical clamp to y∈[75, 525]. `floating` persists across frames (set true on jump, false on landing) — this is the original behaviour and must be preserved.
 
 ---
 
@@ -66,9 +66,9 @@ node_modules/
 
 ```json
 {
-  "name": "corny-chicken",
+  "name": "chiki-chase",
   "version": "1.0.0",
-  "description": "Corny Chicken — a web platformer (PWA).",
+  "description": "Chiki Chase — a web platformer (PWA).",
   "type": "module",
   "private": true,
   "scripts": {
@@ -125,7 +125,7 @@ export const BS = 50; // block size from the original
 export const FPS = 60;
 export const STEP = 1 / FPS; // fixed timestep seconds
 
-// Player + physics (ported from pygame_corn_chase.py)
+// Player + physics (ported from pygame_chiki_chase.py)
 export const PHYS = {
   PLAYER_W: 39,
   PLAYER_H: 45,
@@ -309,7 +309,7 @@ Expected: FAIL ("createStorage is not a function" / module not found).
 - [ ] **Step 3: Implement `js/storage.js`**
 
 ```js
-const PREFIX = "cornychicken:";
+const PREFIX = "chikichase:";
 const KEY_UNLOCKED = PREFIX + "unlocked"; // highest unlocked index
 const KEY_MUTED = PREFIX + "muted";
 const bestKey = (i) => `${PREFIX}best:${i}`;
@@ -533,7 +533,7 @@ pygame grids. Food token sits in the top row; clouds use `ch`/`cv` strings.
 - [ ] **Step 1: Write `js/levels.js`**
 
 ```js
-// Levels translated from pygame_corn_chase.py (top row first).
+// Levels translated from pygame_chiki_chase.py (top row first).
 // Tokens map via TILES in config.js. 0 = empty. Clouds: "ch:dist:speed" (horizontal)
 // or "cv:dist:speed" (vertical).
 export const LEVELS = [
@@ -1429,8 +1429,8 @@ export class Game {
   _renderTitle() {
     const ctx = this.ctx;
     UI.drawBackground(ctx, this.img("yellowbg"));
-    UI.text(ctx, "corny", 110, 180, 100, COLORS.grey);
-    UI.text(ctx, "chicken", 75, 270, 100, COLORS.grey);
+    UI.text(ctx, "chiki", 110, 180, 100, COLORS.grey);
+    UI.text(ctx, "chase", 75, 270, 100, COLORS.grey);
     UI.drawImage(ctx, this.img("bigchicken"), 300, 100);
     const label = "press 'enter' or tap";
     ctx.font = `50px "Winkle", sans-serif`;
@@ -1604,14 +1604,14 @@ main();
   <meta name="theme-color" content="#fff5cc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Corny Chicken</title>
+  <title>Chiki Chase</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="app">
-    <canvas id="game" width="600" height="600" aria-label="Corny Chicken game"></canvas>
+    <canvas id="game" width="600" height="600" aria-label="Chiki Chase game"></canvas>
     <div id="touch-controls" aria-hidden="true">
       <div class="pad">
         <button id="btn-left" class="ctrl" type="button">◀</button>
@@ -1724,9 +1724,9 @@ Expected: two PNG files created. (If ImageMagick is unavailable, copy `assets/ch
 
 ```json
 {
-  "name": "Corny Chicken",
-  "short_name": "Corny Chicken",
-  "description": "A corny chicken platformer.",
+  "name": "Chiki Chase",
+  "short_name": "Chiki Chase",
+  "description": "A chiki chase platformer.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -1744,7 +1744,7 @@ Expected: two PNG files created. (If ImageMagick is unavailable, copy `assets/ch
 
 ```js
 // Bump CACHE when shipping changes to force clients to refresh cached assets.
-const CACHE = "corny-chicken-v1";
+const CACHE = "chiki-chase-v1";
 
 const SHELL = [
   "./",
@@ -1802,7 +1802,7 @@ self.addEventListener("fetch", (e) => {
 - [ ] **Step 4: Verify offline/installability**
 
 Run: `npm run serve`, open the site, then in DevTools → Application:
-- Manifest shows "Corny Chicken" with icons.
+- Manifest shows "Chiki Chase" with icons.
 - Service worker is activated.
 - Toggle "Offline" and reload — the game still loads.
 Expected: all three hold. On a phone, "Add to Home Screen" installs it.
@@ -1824,9 +1824,9 @@ git commit -m "feat: add PWA manifest, icons, and offline service worker"
 - [ ] **Step 1: Write `README.md`**
 
 ```markdown
-# Corny Chicken 🌽🐔
+# Chiki Chase 🌽🐔
 
-A browser platformer remake of the pygame game `pygame_corn_chase.py`. Guide the
+A browser platformer remake of the pygame game `pygame_chiki_chase.py`. Guide the
 chicken across moving clouds, dodge cacti, and grab the food at the top of each
 level. Plays on desktop (keyboard) and phone (touch), works offline, and installs
 as an app.

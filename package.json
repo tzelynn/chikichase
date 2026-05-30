@@ -1,7 +1,7 @@
 {
-  "name": "corny-chicken",
+  "name": "chiki-chase",
   "version": "1.0.0",
-  "description": "Corny Chicken — a web platformer (PWA).",
+  "description": "Chiki Chase — a web platformer (PWA).",
   "type": "module",
   "private": true,
   "scripts": {

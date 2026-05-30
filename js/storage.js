@@ -1,4 +1,4 @@
-const PREFIX = "cornychicken:";
+const PREFIX = "chikichase:";
 const KEY_UNLOCKED = PREFIX + "unlocked"; // highest unlocked index
 const KEY_MUTED = PREFIX + "muted";
 const bestKey = (i) => `${PREFIX}best:${i}`;

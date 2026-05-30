@@ -65,7 +65,7 @@ food = (corn, egg, taco)
 
 # display window
 window = pygame.display.set_mode((screen_width, screen_height))
-pygame.display.set_caption("corny chicken")
+pygame.display.set_caption("chiki chase")
 
 
 # world class
@@ -316,12 +316,12 @@ while True:
 
     if not start_game:
         window.blit(yellowbg, (0, 0))
-        corny = font100.render("corny", True, grey)
-        chicken = font100.render("chicken", True, grey)
+        chiki = font100.render("chiki", True, grey)
+        chase = font100.render("chase", True, grey)
         press = font50.render("press 'enter' to start", True, grey)
         pw = press.get_width()
-        window.blit(corny, (110, 180))
-        window.blit(chicken, (75, 270))
+        window.blit(chiki, (110, 180))
+        window.blit(chase, (75, 270))
         window.blit(bigchicken, (300,100))
         pygame.draw.rect(window, white, ((screen_width-pw)//2-15, 435, pw+30, press.get_height()+30))
         window.blit(press, ((screen_width-pw)//2, 450))

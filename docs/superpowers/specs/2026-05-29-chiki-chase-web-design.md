@@ -1,11 +1,11 @@
-# Corny Chicken — Web Platformer Design
+# Chiki Chase — Web Platformer Design
 
 **Date:** 2026-05-29
 **Status:** Approved
 
 ## Summary
 
-Port the existing pygame game `pygame_corn_chase.py` ("Corny Chicken") to a
+Port the existing pygame game `pygame_chiki_chase.py` ("Chiki Chase") to a
 browser-based platformer that:
 
 - runs on laptop (keyboard) and phone (touch),

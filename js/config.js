@@ -5,7 +5,7 @@ export const BS = 50; // block size from the original
 export const FPS = 60;
 export const STEP = 1 / FPS; // fixed timestep seconds
 
-// Player + physics (ported from pygame_corn_chase.py)
+// Player + physics (ported from pygame_chiki_chase.py)
 export const PHYS = {
   PLAYER_W: 39,
   PLAYER_H: 45,
